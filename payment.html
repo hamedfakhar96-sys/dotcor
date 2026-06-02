@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرداخت | Dotcor</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+    @font-face {
+        font-family: 'Yekan';
+        src: url('https://cdn.jsdelivr.net/gh/rastikerdar/yekan@v2.0.0/fonts/yekan/Yekan-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+    }
+    @font-face {
+        font-family: 'Yekan';
+        src: url('https://cdn.jsdelivr.net/gh/rastikerdar/yekan@v2.0.0/fonts/yekan/Yekan-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+    }
+    :root {
+        --blue: #00A0DC;
+        --blue-dark: #0066B3;
+        --blue-darker: #004785;
+        --dark: #1A1614;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Yekan', Tahoma, sans-serif;
+        background: #FAF7F2;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .bank-card {
+        width: 100%;
+        max-width: 380px;
+        aspect-ratio: 1.586;
+        background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 50%, var(--blue-darker) 100%);
+        border-radius: 24px;
+        padding: 8%;
+        position: relative;
+        box-shadow: 0 30px 70px rgba(0, 102, 179, 0.4);
+        overflow: hidden;
+        animation: floatCard 6s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    .bank-card:hover {
+        animation-play-state: paused;
+    }
+    .bank-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+        transform: rotate(30deg);
+        animation: cardShine 4s ease-in-out infinite;
+    }
+    @keyframes cardShine {
+        0%, 100% { opacity: 0.5; transform: rotate(30deg) translateX(-100%); }
+        50% { opacity: 1; transform: rotate(30deg) translateX(100%); }
+    }
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15%;
+        position: relative;
+        z-index: 2;
+    }
+    .card-logo {
+        width: 22%;
+        aspect-ratio: 1.58;
+        background: white;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: clamp(0.5rem, 2.5vw, 0.7rem);
+        color: var(--blue);
+        letter-spacing: 1px;
+    }
+    .card-chip {
+        width: 16%;
+        aspect-ratio: 1.26;
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        border-radius: 8px;
+        position: relative;
+    }
+    .card-chip::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 65%;
+        height: 50%;
+        border: 1px solid rgba(0,0,0,0.2);
+        border-radius: 4px;
+    }
+    .card-number {
+        font-size: clamp(0.9rem, 4vw, 1.4rem);
+        font-weight: 700;
+        color: white;
+        letter-spacing: 3px;
+        text-align: center;
+        margin-bottom: 12%;
+        position: relative;
+        z-index: 2;
+        font-family: 'Courier New', monospace;
+    }
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        position: relative;
+        z-index: 2;
+    }
+    .card-info-label {
+        font-size: clamp(0.5rem, 2vw, 0.65rem);
+        color: rgba(255,255,255,0.7);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .card-info-value {
+        font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+        font-weight: 600;
+        color: white;
+    }
+    .card-brand {
+        font-size: clamp(1.2rem, 5vw, 2rem);
+        font-weight: 900;
+        color: white;
+        opacity: 0.9;
+    }
+
+    /* --- کارت شماره شبا --- */
+    .iban-card {
+        width: 100%;
+        max-width: 380px;
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e0e0e0;
+    }
+    .iban-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .iban-label {
+        font-size: 0.85rem;
+        color: #666;
+        font-weight: 600;
+    }
+    .iban-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .iban-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: white;
+    }
+    .iban-number {
+        font-size: clamp(0.75rem, 3vw, 0.95rem);
+        font-weight: 700;
+        color: var(--dark);
+        letter-spacing: 1px;
+        font-family: 'Courier New', monospace;
+        direction: ltr;
+        text-align: right;
+        background: #f5f5f5;
+        padding: 12px;
+        border-radius: 10px;
+        word-break: break-all;
+    }
+
+    /* --- دکمه‌های کپی --- */
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        max-width: 380px;
+    }
+    .copy-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 14px;
+        background: var(--dark);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: clamp(0.85rem, 3vw, 0.95rem);
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    .copy-btn:hover {
+        background: var(--blue-dark);
+        transform: translateY(-2px);
+    }
+    .copy-btn.copied {
+        background: #4CAF50;
+    }
+    .copy-btn.iban-btn {
+        background: var(--blue);
+    }
+    .copy-btn.iban-btn:hover {
+        background: var(--blue-dark);
+    }
+
+    @media (max-width: 420px) {
+        .bank-card, .iban-card, .btn-group {
+            max-width: 320px;
+        }
+        .bank-card {
+            border-radius: 18px;
+        }
+    }
+    @media (max-width: 350px) {
+        .bank-card, .iban-card, .btn-group {
+            max-width: 280px;
+        }
+        .bank-card {
+            border-radius: 16px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- کارت بانکی -->
+    <div class="bank-card">
+        <div class="card-header">
+            <div class="card-logo">BLU</div>
+            <div class="card-chip"></div>
+        </div>
+        <div class="card-number">6219-8618-1572-0536</div>
+        <div class="card-footer">
+            <div class="card-info">
+                <span class="card-info-label">صاحب کارت</span>
+                <span class="card-info-value">امیر حسن توسلی</span>
+            </div>
+            <div class="card-brand">BLU</div>
+        </div>
+    </div>
+
+    <!-- کارت شماره شبا -->
+    <div class="iban-card">
+        <div class="iban-header">
+            <span class="iban-label">شماره شبا</span>
+            <div class="iban-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v12h16V6H4zm2 3h2v2H6V9zm0 4h2v2H6v-2zm4-4h8v2h-8V9zm0 4h8v2h-8v-2z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="iban-number">IR 12 0620 0000 0010 1572 0536 01</div>
+    </div>
+
+    <!-- دکمه‌های کپی -->
+    <div class="btn-group">
+        <button class="copy-btn" onclick="copyToClipboard('6219861815720536', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>کپی شماره کارت</span>
+        </button>
+        <button class="copy-btn iban-btn" onclick="copyToClipboard('IR120620000000101572053601', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>کپی شماره شبا</span>
+        </button>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(text, btn) {
+    const btnText = btn.querySelector('span');
+    const originalText = btnText.textContent;
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+            showCopied(btn, btnText, originalText);
+        }).catch(() => {
+            fallbackCopy(text, btn, btnText, originalText);
+        });
+    } else {
+        fallbackCopy(text, btn, btnText, originalText);
+    }
+}
+
+function fallbackCopy(text, btn, btnText, originalText) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+        document.execCommand('copy');
+        showCopied(btn, btnText, originalText);
+    } catch (err) {
+        alert('لطفاً مقدار را به صورت دستی کپی کنید:\n' + text);
+    }
+    document.body.removeChild(textArea);
+}
+
+function showCopied(btn, btnText, originalText) {
+    btn.classList.add('copied');
+    btnText.textContent = 'کپی شد! ✓';
+    setTimeout(() => {
+        btn.classList.remove('copied');
+        btnText.textContent = originalText;
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
